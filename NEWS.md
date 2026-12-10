@@ -1,3 +1,14 @@
+# praatpicture 1.10.0
+* Spectrograms no longer have to be based on a single channel. The
+`spec_channel` argument in `praatpicture()` and sister functions now accepts
+a numeric vector (courtesy of Ben Parkhurst) and `'all'`. The default is now
+set to `'all'`, which changes the default behavior of `praatpicture()` and 
+sister functions for multichannel audio files. The previous default behavior
+was to use the first channel specific in `wave_channels`. 
+* Added the argument `audio_channels` to `talking_praatpicture()` which controls
+the channels of the audio stream separately from the channels included in the 
+plot (also courtesy of Ben Parkhurst). 
+
 # praatpicture 1.9.0
 * Added the argument `suppressAxes` to `praatpicture()` and sister functions,
 which suppresses all axes, axis labels, and the box drawn around plots and plot 

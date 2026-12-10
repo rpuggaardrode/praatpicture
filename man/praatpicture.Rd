@@ -37,7 +37,7 @@ praatpicture(
   tg_specialChar = FALSE,
   tg_color = "black",
   tg_highlight = NULL,
-  spec_channel = NULL,
+  spec_channel = "all",
   spec_scale = "hz",
   spec_freqRange = NULL,
   spec_windowLength = 0.005,
@@ -145,7 +145,7 @@ the \verb{_plotType} is \code{'speckle'} (i.e. pitch or formants rendered as poi
 plots). Default is \code{1}. Controls the \code{cex} arguments of \link[graphics:points]{graphics::points}.}
 
 \item{wave_channels}{Vector of numbers or strings giving either numeric
-identifiers of audio channels to plot of the names of audio channels to plot.
+identifiers of audio channels to plot or the names of audio channels to plot.
 Also understands \code{'all'}, which plots all channels and is the default.}
 
 \item{wave_channelNames}{Should names of audio channels be printed
@@ -248,9 +248,9 @@ should contain information about which intervals to highlight, using the
 (a string specifying a background color). Can be nested lists to highlight
 different parts of a figure in different ways.}
 
-\item{spec_channel}{Numeric giving the channel that should be used to
-generate the spectrogram. Default is \code{1}. Generating spectrograms from
-multiple channels is not currently possible with \code{praatpicture}.}
+\item{spec_channel}{Numeric giving the channel(s) that should be used to
+generate the spectrogram. Alternatively, also accepts \code{all}, in which case
+all channels are used.}
 
 \item{spec_scale}{String giving the frequency scale to use for plotting
 spectrograms. Default is \code{hz}. Alternatives are \code{erb} (for the equivalent

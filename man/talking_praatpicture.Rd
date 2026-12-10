@@ -12,6 +12,7 @@ talking_praatpicture(
   draw_lines = list("formant", h = seq(0, 10000, by = 1000), lty = "dotted"),
   audio_start = start,
   audio_end = end,
+  audio_channels = "all",
   width = 1080,
   height = 720,
   pointsize = 25,
@@ -62,6 +63,14 @@ sound file that is being plotted.}
 \item{audio_end}{End time (in seconds) of embedded audio. By default it is
 the same as \code{end}, i.e. the embedded audio is the portion of the sound
 that is being plotted.}
+
+\item{audio_channels}{Number or numeric vector containing the numbers of the
+audio channel(s) that should be included in the embedded audio, or \code{'all'},
+which is the default value. This does not affect plotted channels, which are
+controlled by adding the \code{wave_channels} argument that gets passed onto the
+\code{\link[=praatpicture]{praatpicture()}} call. Selecting one channel results in mono audio. The order
+of audio channels in the original file is preserved and duplicate channels
+are ignored.}
 
 \item{width}{Number giving the desired width of the resulting animation in
 pixels; default is \code{1080}.}

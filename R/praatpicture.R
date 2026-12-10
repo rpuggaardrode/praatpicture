@@ -128,9 +128,9 @@
 #' `color`, and `background`
 #' (a string specifying a background color). Can be nested lists to highlight
 #' different parts of a figure in different ways.
-#' @param spec_channel Numeric giving the channel that should be used to
-#' generate the spectrogram. Default is `1`. Generating spectrograms from
-#' multiple channels is not currently possible with `praatpicture`.
+#' @param spec_channel Numeric giving the channel(s) that should be used to
+#' generate the spectrogram. Alternatively, also accepts `all`, in which case
+#' all channels are used.
 #' @param spec_scale String giving the frequency scale to use for plotting
 #' spectrograms. Default is `hz`. Alternatives are `erb` (for the equivalent
 #' rectangular bandwidth scale), `mel` (for the Mel scale, using 1000 Hz
@@ -396,7 +396,7 @@ praatpicture <- function(sound, start=0, end=0, tfrom0=TRUE, tUnit='s',
                          tg_alignment='central', tg_edgeLabels='keep',
                          tg_specialChar=FALSE,
                          tg_color='black', tg_highlight=NULL,
-                         spec_channel=NULL, spec_scale='hz',
+                         spec_channel='all', spec_scale='hz',
                          spec_freqRange=NULL,
                          spec_windowLength=0.005, spec_dynamicRange=50,
                          spec_timeStep=1000, spec_windowShape='Gaussian',
@@ -505,17 +505,13 @@ praatpicture <- function(sound, start=0, end=0, tfrom0=TRUE, tUnit='s',
     wave_channels <- 1:nchan
   }
 
-  if (any(is.null(spec_channel))) {
-    if (any(wave_channels == 'all')) {
-      spec_channel <- 1
-    } else {
-      spec_channel <- wave_channels[1]
-    }
-  }
-
   sig <- snd@.Data[,wave_channels]
   if (any(class(sig) %in% c('integer', 'numeric'))) sig <- as.matrix(sig)
   nchan <- dim(sig)[2]
+
+  if (any(spec_channel == 'all')) {
+    spec_channel <- 1:nchan
+  }
 
   if (is.logical(wave_channelNames) & isTRUE(wave_channelNames)) {
     if (length(colnames(sig)) > 0) {

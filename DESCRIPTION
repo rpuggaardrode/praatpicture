@@ -1,11 +1,12 @@
 Package: praatpicture
 Title: 'Praat Picture' Style Plots of Acoustic Data
-Version: 1.9.0
-Authors@R: 
+Version: 1.10.0
+Authors@R: c(
     person("Rasmus", "Puggaard-Rode", 
     email = "rasmus.puggaard-rode@ling-phil.ox.ac.uk", 
     role = c("aut", "cre", "cph"),
-           comment = c(ORCID = "0000-0003-4522-9987"))
+           comment = c(ORCID = "0000-0003-4522-9987")),
+    person("Benjamin", "Parkhurst", role = "ctb"))
 Description: Quickly and easily generate plots of acoustic data aligned with transcriptions similar to those made in 'Praat' using either derived signals generated directly in R with 'wrassp' or imported derived signals from 'Praat'. Provides easy and fast out-of-the-box solutions but also a high extent of  flexibility. Also provides options for embedding audio in figures and animating figures.
 License: Apache License (>= 2)
 Encoding: UTF-8
